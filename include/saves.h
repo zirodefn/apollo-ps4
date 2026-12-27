@@ -82,6 +82,7 @@ enum cmd_code_enum
     CMD_COPY_TROPHIES_USB,
     CMD_COPY_ALL_TROPHIES_USB,
     CMD_ZIP_TROPHY_USB,
+    CMD_UNLOCK_ALL_TROPHIES,
 
 // Save commands
     CMD_DECRYPT_FILE,

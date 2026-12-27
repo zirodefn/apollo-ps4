@@ -964,6 +964,9 @@ int ReadTrophies(save_entry_t * game)
 	trophy = _createCmdCode(PATCH_COMMAND, CHAR_ICON_SIGN " ", _("Apply Changes to Trophy Set"), CMD_UPDATE_TROPHY);
 	list_append(game->codes, trophy);
 
+	trophy = _createCmdCode(PATCH_COMMAND, CHAR_ICON_SIGN " ", _("Unlock All Trophies (this game)"), CMD_UNLOCK_ALL_TROPHIES);
+	list_append(game->codes, trophy);
+
 	trophy = _createCmdCode(PATCH_COMMAND, CHAR_ICON_USER " ", _("View Trophy Set Details"), CMD_VIEW_DETAILS);
 	list_append(game->codes, trophy);
 

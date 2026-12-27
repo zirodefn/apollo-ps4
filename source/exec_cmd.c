@@ -545,6 +545,21 @@ static void toggleTrophy(const save_entry_t* entry)
 		show_message(_("Error! Couldn't update trophies"));
 }
 
+static void unlockAllTrophies(const save_entry_t* entry)
+{
+	code_entry_t* code;
+	list_node_t* node;
+
+	if (!show_dialog(DIALOG_TYPE_YESNO, _("Unlock every trophy of this game?")))
+		return;
+
+	// only locked trophies are selected, so counters are never incremented twice
+	for (node = list_head(entry->codes); (code = list_get(node)); node = list_next(node))
+		code->activated = (code->type == PATCH_TROP_UNLOCK);
+
+	toggleTrophy(entry);
+}
+
 static void exportTrophiesZip(const char* exp_path)
 {
 	char* export_file;
@@ -2217,6 +2232,11 @@ void execCodeCommand(code_entry_t* code, const char* codecmd)
 
 		case CMD_UPDATE_TROPHY:
 			toggleTrophy(selected_entry);
+			code->activated = 0;
+			break;
+
+		case CMD_UNLOCK_ALL_TROPHIES:
+			unlockAllTrophies(selected_entry);
 			code->activated = 0;
 			break;
 
